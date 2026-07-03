@@ -11,6 +11,7 @@ export class MockRobotAdapter extends BaseRobotAdapter {
   batteryPercent = 90;
   followModeTarget: string | undefined;
   readonly calls: string[] = [];
+  readonly motionCalls: MotionCommand[] = [];
 
   constructor(robotId = "mock-001", audit?: AuditLogger) {
     super("mock", robotId, audit);
@@ -101,5 +102,6 @@ export class MockRobotAdapter extends BaseRobotAdapter {
 
   protected async nativeExecuteMotion(command: MotionCommand): Promise<void> {
     this.calls.push(`motion:${command.kind}`);
+    this.motionCalls.push(command);
   }
 }

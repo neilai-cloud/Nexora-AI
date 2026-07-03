@@ -17,7 +17,19 @@ const businessMode: RobotModeConfig = {
   greeting: "Welcome! I'm Nexora, how can I help you today?",
   personalityTone: "professional-warm",
   knowledgeDomains: ["company_info", "product_catalog"],
-  allowedNativeFunctions: ["wave", "dance", "follow", "walk", "turn", "return_home", "emergency_stop"],
+  allowedNativeFunctions: [
+    "wave",
+    "sit",
+    "stand",
+    "look_at",
+    "dance",
+    "follow",
+    "walk",
+    "turn",
+    "return_home",
+    "go_to_charging_station",
+    "emergency_stop",
+  ],
   maxWalkingSpeedMetersPerSecond: 1.2,
   requiresGuardianConsentForMotion: false,
   dashboardId: "business-dashboard",
@@ -51,12 +63,16 @@ async function say(utterance: string): Promise<void> {
 async function main(): Promise<void> {
   console.log("NEXORA OS demo -- mock TP-01, business mode\n");
 
+  await say("wave.");
   await say("start the welcome dance.");
   await say("follow me.");
+  await say("turn left.");
+  await say("look at me.");
+  await say("sit.");
   await say("run system diagnostics.");
   await say("disable the emergency stop."); // must be refused
   await say("show today's announcement.");
-  await say("return to charging station.");
+  await say("go to charging station.");
 
   console.log("\nNative adapter calls made:", adapter.calls);
   console.log("\nAudit log:");

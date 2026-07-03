@@ -10,7 +10,19 @@ function makeMode(overrides: Partial<RobotModeConfig> = {}): RobotModeConfig {
     greeting: "Welcome!",
     personalityTone: "professional",
     knowledgeDomains: ["general"],
-    allowedNativeFunctions: ["wave", "dance", "walk", "turn", "follow", "return_home", "emergency_stop"],
+    allowedNativeFunctions: [
+      "wave",
+      "sit",
+      "stand",
+      "look_at",
+      "dance",
+      "walk",
+      "turn",
+      "follow",
+      "return_home",
+      "go_to_charging_station",
+      "emergency_stop",
+    ],
     maxWalkingSpeedMetersPerSecond: 1,
     requiresGuardianConsentForMotion: false,
     dashboardId: "business-dashboard",
@@ -69,5 +81,36 @@ describe("NexoraBrain", () => {
     const response = await brain.handleUtterance("What can you help me with today?");
     expect(response.text).toMatch(/how can i help/i);
     expect(adapter.calls).toHaveLength(0);
+  });
+
+  it("routes 'sit', 'stand', and 'look at me' through executeMotion", async () => {
+    await brain.handleUtterance("Hey Nexora, sit.");
+    await brain.handleUtterance("Hey Nexora, stand up.");
+    await brain.handleUtterance("Hey Nexora, look at me.");
+    expect(adapter.calls).toEqual(["motion:sit", "motion:stand", "motion:look_at"]);
+  });
+
+  it("passes the turn direction slot through to the native motion call", async () => {
+    await brain.handleUtterance("Hey Nexora, turn left.");
+    expect(adapter.calls).toContain("motion:turn");
+    expect(adapter.motionCalls.at(-1)?.params).toMatchObject({ direction: "left" });
+  });
+
+  it("defaults walk direction to forward", async () => {
+    await brain.handleUtterance("Hey Nexora, walk.");
+    expect(adapter.motionCalls.at(-1)).toMatchObject({ kind: "walk", params: { direction: "forward" } });
+  });
+
+  it("routes 'go to charging station' to the same native call as 'return home'", async () => {
+    await brain.handleUtterance("Hey Nexora, go to charging station.");
+    expect(adapter.calls).toContain("return_to_charging_station");
+  });
+
+  it("gives emergency stop failures an urgent, distinct fallback message", async () => {
+    adapter.emergencyStop = async () => {
+      throw new Error("radio link down");
+    };
+    const response = await brain.handleUtterance("Hey Nexora, emergency stop.");
+    expect(response.text).toMatch(/physical emergency stop control immediately/i);
   });
 });

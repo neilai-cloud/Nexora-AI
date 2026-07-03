@@ -118,9 +118,12 @@ Pipeline don't change.
 
 ## System 3 — Motion Engine + Movement Safety Engine (`packages/motion-safety`)
 
-Every `MotionCommand` passes through `MovementSafetyEngine.evaluate()`
-before it reaches an adapter. Non-negotiables encoded in
-`movement-safety-engine.ts` (with tests in the same directory):
+The Brain's `nlu/intent-parser.ts` recognizes the full motion vocabulary --
+wave, sit, stand, look at me, turn left/right, walk, dance, follow, return
+home, and go to the charging station -- and every one of them is built as a
+`MotionCommand` and evaluated by `MovementSafetyEngine.evaluate()` before it
+reaches an adapter. Non-negotiables encoded in `movement-safety-engine.ts`
+(with tests in the same directory):
 
 - `emergency_stop` is always allowed, even if e-stop is already engaged.
 - If e-stop is engaged, every other motion is blocked until cleared.
@@ -244,10 +247,13 @@ emergency-stop integration beyond the software bridge.
 - `pnpm demo` — runs `packages/simulator/src/run-demo.ts`: a mock TP-01,
   business mode, wired through the full Brain → Motion Safety → Voice
   Pipeline stack, printing every response, native call, and audit entry.
-- `pnpm test` — the test suite (Vitest) for Motion Safety, Brain, and Voice
-  Pipeline.
+- `pnpm test` — the test suite (Vitest, 57 tests) covering Motion Safety,
+  the Brain (including intent parsing and the emergency-stop fallback
+  path), Voice Pipeline, and both adapter-core and adapter-tp01.
 - `pnpm typecheck` / `pnpm build` — TypeScript project references across
   all packages.
+- `.github/workflows/ci.yml` — runs install, typecheck, test, and the demo
+  on every push/PR to `main`.
 
 CLI, REST/WebSocket API, Plugin SDK, and a standalone Robot Simulator UI
 are roadmap items that build on top of `packages/simulator` and

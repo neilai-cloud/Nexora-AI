@@ -8,8 +8,14 @@ export type IntentType =
   | "diagnostics"
   | "manual_control"
   | "return_home"
+  | "go_to_charging_station"
   | "emergency_stop"
   | "wave"
+  | "sit"
+  | "stand"
+  | "look_at"
+  | "turn"
+  | "walk"
   | "conversation";
 
 export interface ParsedIntent {
@@ -26,6 +32,16 @@ export interface ParsedIntent {
 export function parseIntent(utterance: string): ParsedIntent {
   const text = utterance.toLowerCase().replace(/^hey nexora,?\s*/i, "").trim();
 
+  const turnMatch = text.match(/\bturn (left|right)\b/);
+  if (turnMatch) {
+    return { type: "turn", raw: utterance, slots: { direction: turnMatch[1] } };
+  }
+
+  const walkMatch = text.match(/\bwalk( forward| backward| toward(?:s)? me)?\b/);
+  if (walkMatch) {
+    return { type: "walk", raw: utterance, slots: { direction: (walkMatch[1] ?? "forward").trim() } };
+  }
+
   const rules: Array<[RegExp, IntentType]> = [
     [/\b(dance|welcome dance)\b/, "dance"],
     [/\bstop following\b/, "stop_follow"],
@@ -35,8 +51,12 @@ export function parseIntent(utterance: string): ParsedIntent {
     [/\bhow does everyone look\b|\bemotion\b/, "emotion_check"],
     [/\b(system )?diagnostics\b/, "diagnostics"],
     [/\bmanual control\b/, "manual_control"],
+    [/\bgo to (the )?charging station\b/, "go_to_charging_station"],
     [/\breturn to charging station\b|\bgo (home|charge)\b/, "return_home"],
     [/\bemergency stop\b/, "emergency_stop"],
+    [/\blook at me\b/, "look_at"],
+    [/\bsit( down)?\b/, "sit"],
+    [/\bstand( up)?\b/, "stand"],
     [/\bwave\b/, "wave"],
   ];
 

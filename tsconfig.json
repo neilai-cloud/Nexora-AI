@@ -1,0 +1,13 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/motion-safety" },
+    { "path": "packages/adapters/adapter-core" },
+    { "path": "packages/adapters/adapter-mock" },
+    { "path": "packages/adapters/adapter-tp01" },
+    { "path": "packages/brain" },
+    { "path": "packages/voice-pipeline" },
+    { "path": "packages/simulator" }
+  ]
+}

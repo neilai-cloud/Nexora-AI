@@ -1,0 +1,18 @@
+{
+  "name": "@nexora/simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@nexora/adapter-mock": "workspace:*",
+    "@nexora/brain": "workspace:*",
+    "@nexora/core": "workspace:*",
+    "@nexora/motion-safety": "workspace:*",
+    "@nexora/voice-pipeline": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

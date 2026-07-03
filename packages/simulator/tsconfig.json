@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "references": [
+    { "path": "../adapters/adapter-mock" },
+    { "path": "../brain" },
+    { "path": "../core" },
+    { "path": "../motion-safety" },
+    { "path": "../voice-pipeline" }
+  ],
+  "include": ["src"]
+}

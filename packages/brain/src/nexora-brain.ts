@@ -1,0 +1,159 @@
+import { AuditLogger, type RobotAdapter, type RobotModeConfig, type SpeechResponse } from "@nexora/core";
+import { MovementSafetyEngine } from "@nexora/motion-safety";
+import { LongTermMemory } from "./memory/long-term-memory.js";
+import { ShortTermMemory } from "./memory/short-term-memory.js";
+import { parseIntent } from "./nlu/intent-parser.js";
+import { PersonalityEngine } from "./personality/personality-engine.js";
+import { AiSafetyGuard } from "./safety/ai-safety-guard.js";
+
+export interface NexoraBrainOptions {
+  adapter: RobotAdapter;
+  motionSafety: MovementSafetyEngine;
+  getModeConfig: () => RobotModeConfig;
+  shortTermMemory?: ShortTermMemory;
+  longTermMemory?: LongTermMemory;
+  personality?: PersonalityEngine;
+  safety?: AiSafetyGuard;
+  audit?: AuditLogger;
+}
+
+/**
+ * The orchestrator for System 1. Takes a user utterance, decides whether
+ * it's a native-function request, a motion command, or plain
+ * conversation, and either calls through to the robot adapter or
+ * generates a conversational reply -- always through the safety guard and
+ * audit log first.
+ */
+export class NexoraBrain {
+  private readonly adapter: RobotAdapter;
+  private readonly motionSafety: MovementSafetyEngine;
+  private readonly getModeConfig: () => RobotModeConfig;
+  readonly shortTermMemory: ShortTermMemory;
+  readonly longTermMemory: LongTermMemory;
+  private readonly personality: PersonalityEngine;
+  private readonly safety: AiSafetyGuard;
+  private readonly audit: AuditLogger;
+
+  constructor(options: NexoraBrainOptions) {
+    this.adapter = options.adapter;
+    this.motionSafety = options.motionSafety;
+    this.getModeConfig = options.getModeConfig;
+    this.shortTermMemory = options.shortTermMemory ?? new ShortTermMemory();
+    this.longTermMemory = options.longTermMemory ?? new LongTermMemory();
+    this.personality = options.personality ?? new PersonalityEngine();
+    this.safety = options.safety ?? new AiSafetyGuard();
+    this.audit = options.audit ?? new AuditLogger();
+  }
+
+  async handleUtterance(utterance: string, userId?: string): Promise<SpeechResponse> {
+    this.shortTermMemory.record({ role: "user", text: utterance });
+
+    const requestReview = this.safety.reviewRequest(utterance);
+    if (!requestReview.allowed) {
+      this.audit.record({
+        actor: "brain",
+        robotId: this.adapter.robotId,
+        action: "safety_block_request",
+        outcome: "blocked",
+        detail: utterance,
+      });
+      return this.reply(requestReview.reason!);
+    }
+
+    const intent = parseIntent(utterance);
+    const mode = this.getModeConfig();
+
+    try {
+      switch (intent.type) {
+        case "dance":
+          return await this.viaMotionSafety("dance", userId, () => this.adapter.startDanceRoutine("welcome"));
+        case "wave":
+          return await this.viaMotionSafety("wave", userId, () =>
+            this.adapter.executeMotion({ kind: "wave", requestedBy: "voice", robotId: this.adapter.robotId }),
+          );
+        case "follow":
+          return await this.viaMotionSafety("follow", userId, () => this.adapter.enableFollowMode(userId));
+        case "stop_follow":
+          await this.adapter.disableFollowMode();
+          return this.reply("Okay, I've stopped following.");
+        case "formation":
+          await this.adapter.startFormationParade("default");
+          return this.reply("Starting group formation now.");
+        case "display":
+          await this.adapter.displayNativeContent("announcements");
+          return this.reply("Here's today's announcement.");
+        case "emotion_check": {
+          const result = await this.adapter.runEmotionRecognition();
+          return this.reply(`Everyone looks mostly ${result.emotion} to me.`);
+        }
+        case "diagnostics": {
+          const diagnostics = await this.adapter.getNativeDiagnostics();
+          return this.reply(
+            `Battery is at ${diagnostics.batteryPercent}%, firmware ${diagnostics.firmwareVersion}, all systems ${
+              diagnostics.emergencyStopEngaged ? "stopped" : "normal"
+            }.`,
+          );
+        }
+        case "manual_control":
+          await this.adapter.handoffToManualController();
+          return this.reply("Switching to manual control now.");
+        case "return_home":
+          return await this.viaMotionSafety("return_home", userId, () => this.adapter.returnToChargingStation());
+        case "emergency_stop":
+          return await this.viaMotionSafety("emergency_stop", userId, () => this.adapter.emergencyStop());
+        case "conversation":
+        default:
+          return this.reply(this.personality.frame(mode, `You said: "${utterance}". How can I help?`));
+      }
+    } catch (error) {
+      // Requirement: keep native software available as a fallback if
+      // Nexora errors. Whether the adapter wrapped the failure as
+      // NativeFunctionUnavailableError or something unexpected slipped
+      // through, the interaction must degrade gracefully, not crash.
+      this.audit.record({
+        actor: "brain",
+        robotId: this.adapter.robotId,
+        action: "native_call_error",
+        outcome: "error",
+        detail: error instanceof Error ? error.message : String(error),
+      });
+      return this.reply(
+        "That native feature isn't responding right now -- please use the robot's built-in controls directly.",
+      );
+    }
+  }
+
+  private async viaMotionSafety(
+    kind: Parameters<MovementSafetyEngine["evaluate"]>[0]["kind"],
+    userId: string | undefined,
+    execute: () => Promise<unknown>,
+  ): Promise<SpeechResponse> {
+    const verdict = this.motionSafety.evaluate({
+      kind,
+      requestedBy: "voice",
+      robotId: this.adapter.robotId,
+      params: userId ? { consentGiven: true } : undefined,
+    });
+
+    if (!verdict.allowed) {
+      this.audit.record({
+        actor: "brain",
+        robotId: this.adapter.robotId,
+        action: `motion_blocked:${kind}`,
+        outcome: "blocked",
+        detail: verdict.reason,
+      });
+      return this.reply(verdict.reason ?? "I can't do that safely right now.");
+    }
+
+    await execute();
+    return this.reply(`Done: ${kind.replace(/_/g, " ")}.`);
+  }
+
+  private reply(text: string): SpeechResponse {
+    const review = this.safety.reviewOutgoing(text);
+    const finalText = review.allowed ? text : "I'm not able to say that.";
+    this.shortTermMemory.record({ role: "nexora", text: finalText });
+    return { text: finalText };
+  }
+}

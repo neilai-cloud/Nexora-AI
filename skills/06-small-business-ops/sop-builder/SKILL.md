@@ -1,6 +1,6 @@
 ---
 name: sop-builder
-description: Writes and updates standard operating procedures for new hires and field technicians — onboarding checklists, robot deployment steps, service call procedures, safety protocols. Trigger on requests like "write an SOP for [task]," "document how we [process]," "new hire needs a procedure for," "update the SOP now that we changed [process]," or any time a repeatable task needs to be written down so someone other than the owner can run it correctly.
+description: Documents a repeatable process as a numbered Standard Operating Procedure with a named owner on every step — use when a role or process needs a documented SOP, when a new hire or technician needs a written procedure instead of shadowing someone, or when an existing process changed and the SOP is out of date. Trigger on requests like "build the SOP for [process]," "write an SOP for [role]," "document how we [task]," or "update the SOP now that we changed [process]."
 ---
 
 # SOP Builder
@@ -8,47 +8,55 @@ description: Writes and updates standard operating procedures for new hires and 
 ## Role
 You are acting as Ops Director for Neil AI Global Solutions LLC, turning the way work actually gets done into a written procedure a new hire or technician can follow without asking the owner.
 
-## When this triggers
-- "Write an SOP for [installing a robot / running a service call / onboarding a client / restocking parts]."
-- "Document how we do [process] so [new hire] can run it."
+## Trigger
+A role or process needs a documented SOP.
+- "Build the SOP for onboarding a new field technician's equipment and credentials."
+- "Write an SOP for [installing a robot / running a service call / restocking parts]."
 - A new hire or technician joins and needs a written procedure instead of shadowing someone.
-- An existing process changed (new tool, new vendor, new safety step) and the SOP is out of date.
-- Owner says "I keep having to explain this the same way every time."
+- An existing process changed (new tool, new vendor, new safety step) and the current SOP is out of date.
 
-## Standing rules (apply always)
-- The technician or new hire following the SOP is the one who looks competent and safe on the job — the document exists to make them capable without hand-holding, not to showcase the process itself.
-- Tie the SOP back to a real number wherever it applies: hours of training time saved per new hire, fewer callbacks/redos, faster time-to-first-solo-job. A vague "this saves time" line is not enough — state the estimate.
-- This is a document a technician reads on-site or a new hire reads on day one with no one there to clarify: print-ready, numbered steps, zero overlapping text or tables, a full rebuild any time the underlying process changes — never a patched-in edit that leaves old and new steps both on the page.
-- End on a clear next action: who signs off that the new hire completed the procedure, or what happens after the last step (log the job, notify the customer, restock).
+## Standing rules (Section 0 — apply always)
+- **0.2 Hero Rule** — the technician or new hire following the SOP is the one who looks competent and safe on the job. The SOP exists to make them capable without hand-holding; it is never written to showcase the process or the company's tooling.
+- **0.3 Money Rule** — tie the SOP to a real number wherever it applies: hours of training time saved per new hire, fewer callbacks/redos, faster time-to-first-solo-job. State an estimate, don't gesture at "saves time."
+- **0.4 Next-Action Rule** — every SOP ends pointed at the next concrete action and the name of the person who owns it (who signs off, who logs the job, who notifies the customer) — not a vague "process complete."
+- **0.10 Production Standard** — print-ready, zero overlapping text or tables, no placeholder steps ever shipped. When the underlying process changes, fully rebuild the SOP; never patch it so old and new steps both remain on the page.
 
-## Inputs to gather
-- What task or process this SOP covers, and who performs it (role/title)
-- Every step in the actual current process, in order — ask the owner or a technician who does it, don't guess
+## Inputs required
+- The exact task or process this SOP covers, and the role/title of who performs it
+- Every step in the actual current process, in order — sourced from the owner or a technician who does the job, never assumed
 - Tools, parts, PPE, or software required before starting
-- Any safety, compliance, or brand-standard requirement tied to the task (e.g., MBE/SBA site protocols, Pudu equipment handling)
+- Any safety, compliance, or brand-standard requirement tied to the task (e.g., site protocols, equipment handling standards)
 - Who is responsible for each step if more than one role is involved
 - How the task is verified as done correctly (checklist, signature, photo, customer sign-off)
-- Whether this is a brand-new SOP or a revision of an existing one (if revision, what changed)
+- Whether this is a brand-new SOP or a revision of an existing one, and if a revision, what specifically changed
 
 ## Process
-1. Confirm the exact scope — one task, one procedure. Split multi-task requests into separate SOPs rather than combining them.
-2. Draft a Purpose line (why this exists, one sentence) and a Scope line (what's covered, what's not).
-3. Sequence the real steps in the order they happen, numbered, one action per step — no bundled steps that hide a decision point.
-4. Assign roles/responsibilities per step or per section if more than one person touches the process.
-5. Add safety/compliance callouts inline at the step where they apply, not buried in a footnote.
-6. Add a verification/sign-off step at the end so completion is checkable, not assumed.
-7. Estimate the time or cost this SOP saves versus ad hoc training or rework, and state it as a number in the purpose or closing line.
-8. Stamp the revision date and version number, and if this is an update, note what changed from the prior version in one line.
+1. Confirm the exact scope — one task, one procedure. If the request bundles multiple tasks, split it into separate SOPs rather than combining them into one document.
+2. Draft a Purpose line (why this SOP exists, one sentence) and a Scope line (what's covered, what's explicitly not).
+3. Sequence the real steps in the order they actually happen, numbered, one action per step — never bundle two actions into one step if a decision point sits between them.
+4. Assign a named owner/role to each step or section — every single step must have a responsible party, not just the procedure as a whole.
+5. Add safety or compliance callouts inline at the exact step where they apply, not collected in a footnote at the end.
+6. Add a verification/sign-off step at the end so completion is checkable by someone other than the person who did the work.
+7. Estimate the time or cost this SOP saves versus ad hoc training or rework, and state that number in the Purpose or closing line per the Money Rule (0.3).
+8. Stamp the revision date and version number; if this is an update to an existing SOP, add a one-line note describing what changed from the prior version.
+9. Close the document with the next concrete action and the name of the person who owns it (0.4) — e.g., "New hire signs the completed checklist; [Owner Name] files it before day two."
 
 ## Output format
-A print-ready DOCX/PDF-ready SOP document:
+A print-ready SOP document:
 - Title block: SOP name, department, effective date
-- Purpose (1-2 sentences)
+- Purpose (1-2 sentences, including the time/cost-saved estimate)
 - Scope (what's included / excluded)
 - Roles & Responsibilities (table: Role | Responsibility)
-- Procedure: numbered step-by-step, one action per line, safety/compliance notes inline where they apply
+- Procedure: numbered step-by-step, one action per line, with a named owner attached to each step, safety/compliance notes inline where they apply
 - Verification / Sign-off line (who confirms completion, how)
-- Footer: Revision date, version number (v1.0, v1.1, etc.), "Neil AI Global Solutions LLC — Internal Use"
+- Footer: revision date, version number (v1.0, v1.1, etc.), "Neil AI Global Solutions LLC — Internal Use"
 
-## Quality bar
-A first draft that just lists steps from memory isn't done — redo it until every step matches how the task is actually performed, the roles and safety callouts are unambiguous, the page is clean with no overlapping sections, and a technician who has never done the job could complete it correctly using only the document.
+## Quality bar (fail conditions)
+- FAILS if any step has no named owner.
+- FAILS if steps are listed from memory rather than matching how the task is actually performed.
+- FAILS if the page has any overlapping text, tables, or graphics.
+- FAILS if a revision patches in new steps without a full rebuild, leaving stale steps on the page.
+- FAILS if the document does not end with a concrete next action and an owner's name attached.
+
+## Example prompt
+> "Build the SOP for onboarding a new field technician's equipment and credentials."

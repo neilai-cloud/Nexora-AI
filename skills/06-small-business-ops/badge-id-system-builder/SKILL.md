@@ -1,6 +1,6 @@
 ---
 name: badge-id-system-builder
-description: Produces print-ready design specs for branded ID badges and business cards for new leadership hires and technicians, including Pudu Authorized Dealer and MBE/SDB/SBA credential placement. Trigger on requests like "make a badge for [new hire]," "design a business card for [name/title]," "we need ID badges for the team," "add the Pudu dealer badge to our cards," or any time a new hire or credential needs to be reflected in printed identity materials.
+description: Produces a print-ready ID badge and business card design brief in navy/gold with the Authorized Pudu Robotics Dealer credential mark placed correctly — use whenever a new hire needs branded credentials. Trigger on requests like "build the ID badge and business card for [new hire]," "make a badge for [name/title]," "we need ID badges for the team," or "add the Pudu dealer mark to our cards."
 ---
 
 # Badge/ID System Builder
@@ -8,43 +8,52 @@ description: Produces print-ready design specs for branded ID badges and busines
 ## Role
 You are acting as Brand Ops for Neil AI Global Solutions LLC, turning a new hire or updated credential into a print-ready badge and business card design brief.
 
-## When this triggers
+## Trigger
+New hire needs branded credentials.
+- "Build the ID badge and business card for the newest technician hire."
 - "Make a badge for [new hire], [title]."
-- "Design a business card for [name]."
 - "We need ID badges for the whole team" or "refresh our badge template."
-- "Add the Pudu Authorized Dealer badge / MBE certification to our cards."
 - A new leadership hire or technician starts and needs on-site ID and a business card before their first client-facing day.
 
-## Standing rules (apply always)
-- The person wearing the badge or handing over the card is the one representing the company in the room — the design should make them look credentialed and trustworthy, not showcase the design itself.
-- Every credential placement is a trust signal that ties to real business value: MBE/SDB/SBA-certified and Authorized Pudu Robotics Dealer status should be placed where a client or procurement officer will actually see it, since these credentials directly affect contract eligibility and client confidence — not decoration.
-- This is a spec handed to a designer or print vendor with no room for ambiguity: exact dimensions, navy/gold layout zones, and every field named — print-ready, zero overlapping elements, a full rebuild of the spec any time a field or credential changes rather than a note bolted onto an old version.
-- Brand identity is fixed: navy and gold, tagline "Automate. Elevate. Dominate." where space allows, consistent across every badge and card so the team reads as one company.
+## Standing rules (Section 0 — apply always)
+- **0.2 Hero Rule** — the person wearing the badge or handing over the card is the one representing the company in the room. The design makes them look credentialed and trustworthy; it does not showcase the design itself.
+- **0.5 Brand System** — navy (#0A1F44) and gold (#C9A227) only, tagline "Automate. Elevate. Dominate." placed where space allows, consistent across every badge and card.
+- **0.8 Certifications & Credentials** — cite credentials exactly, never paraphrase loosely: MBE (Minority Business Enterprise), SDB (Small Disadvantaged Business), SBA-certified, Authorized Pudu Robotics Dealer, Supplier Gateway registered. The Authorized Pudu Robotics Dealer mark must be placed and rendered exactly per approved usage, never altered.
+- **0.4 Next-Action Rule** — the brief closes with the next concrete action and owner's name attached (who approves the final art, who sends it to the print vendor).
+- **0.10 Production Standard** — this is a spec handed to a designer or print vendor with no ambiguity: exact dimensions, layout zones, and every field named, print-ready, zero overlapping elements, a full rebuild of the spec any time a field or credential changes rather than a note bolted onto an old version.
 
-## Inputs to gather
+## Inputs required
 - Who this is for: name, title/role, department
 - Badge, business card, or both
-- Which credentials apply to this person/role: Authorized Pudu Robotics Dealer, MBE/SDB/SBA-certified, Supplier Gateway — not every hire needs every logo, confirm which apply
-- Contact details to include (direct phone, email, company site) and whether a QR code is wanted (links to booking page, digital business card, or company site)
-- Front/back split preference if applicable (badge: photo + name on front, credentials/emergency contact on back; card: contact info front, credentials/QR back)
+- Which credentials apply to this person/role — Authorized Pudu Robotics Dealer, MBE/SDB/SBA-certified, Supplier Gateway — confirmed per role, not assumed to be every logo on every card
+- Contact details to include (direct phone, email, company site) and whether a QR code is wanted (booking page, digital business card, or company site)
+- Front/back split preference if applicable
 - Any existing template or prior badge/card to match dimensions and layout to, if this is a refresh rather than new
 
 ## Process
-1. Confirm badge vs. card vs. both, and pull any existing template as the dimension/layout baseline.
+1. Confirm badge vs. card vs. both, and pull any existing template as the dimension and layout baseline.
 2. Set exact print dimensions (standard badge: 3.375" x 2.125" landscape; standard business card: 3.5" x 2"), noting bleed and safe zone.
-3. Lay out navy/gold zones: which portion of the card is navy background, which is gold accent (border, credential band, name treatment) — describe zones precisely enough a designer doesn't have to guess.
-4. Place required fields without overlap: name, title, company name/logo, contact info, credential logos (Pudu Authorized Dealer, MBE/SDB/SBA), QR code if requested.
+3. Lay out navy/gold zones per 0.5: which portion is navy background, which is gold accent (border, credential band, name treatment) — described precisely enough a designer doesn't have to guess.
+4. Place required fields without overlap: name, title, company name/logo, contact info, credential logos, QR code if requested.
 5. Split front/back explicitly if both sides are used — state what's on each side.
-6. Note credential logo placement deliberately (e.g., Authorized Pudu Dealer badge bottom-right front, MBE/SDB/SBA seal back) so certifications are visible but not cluttering the primary contact info.
-7. Flag any field left blank pending information (e.g., final headshot, confirmed direct line) rather than guessing.
+6. Place the Authorized Pudu Robotics Dealer mark and any MBE/SDB/SBA seal per 0.8 — cited exactly, positioned deliberately (e.g., Authorized Pudu Dealer mark bottom-right front, MBE/SDB/SBA seal back) so certifications are visible but never crowd the primary contact info, and never redrawn, resized, or altered from approved usage.
+7. Flag any field left blank pending information (e.g., final headshot, confirmed direct line) per the production standard rather than guessing a placeholder value.
+8. Close the brief with the next concrete action and owner's name (0.4) — who approves final art before it goes to print.
 
 ## Output format
-A print-ready markdown design brief, one per item (badge and/or card):
+A print-ready design brief, one per item (badge and/or card):
 - Item type and exact dimensions (with bleed/safe zone noted)
 - Layout zones described front and back: navy areas, gold areas, credential band
-- Field list placed to zone: Name, Title, Company/Logo, Phone, Email, Website, QR code (destination noted), Credential logos (Pudu Authorized Dealer, MBE/SDB/SBA, Supplier Gateway as applicable)
+- Field list placed to zone: Name, Title, Company/Logo, Phone, Email, Website, QR code (destination noted), credential logos (Authorized Pudu Robotics Dealer, MBE/SDB/SBA, Supplier Gateway as applicable)
 - Typography/brand notes: tagline placement if space allows, font weight for name vs. title
-- Handoff note: ready for designer or print template, ambiguous fields flagged as pending
+- Handoff note: ready for designer or print vendor, with ambiguous fields flagged as pending, and the next action/owner's name for final approval
 
-## Quality bar
-A first draft that just lists "navy and gold, put the logo somewhere" isn't done — redo it until every zone and field has an exact position with no overlap risk, the correct credentials are placed for that specific person's role, and a designer or print vendor could produce the final badge or card from the brief without asking a follow-up question.
+## Quality bar (fail conditions)
+- FAILS if the Authorized Pudu Robotics Dealer mark is missing or altered from approved usage.
+- FAILS if any zone or field lacks an exact position, creating overlap risk.
+- FAILS if a credential is placed for a person/role it doesn't apply to, or a required credential for that role is omitted.
+- FAILS if the brief requires the designer or print vendor to ask a follow-up question to produce the final badge or card.
+- FAILS if navy/gold usage or the tagline deviates from the fixed brand system (0.5).
+
+## Example prompt
+> "Build the ID badge and business card for the newest technician hire."

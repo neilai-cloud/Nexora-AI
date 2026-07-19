@@ -1,57 +1,53 @@
 ---
 name: fleet-spec-builder
-description: Turns a client site's square footage, floor type, and traffic pattern into the right Pudu robot model mix (CC1 Pro, BG1 Pro, SH1, PUDU T300, KettyBot, etc.) with unit counts and coverage math. Trigger on requests like "spec out a fleet for this site," "how many robots does this building need," "what Pudu models fit this floor plan," or any time a client gives square footage and asks what to deploy.
+description: Turns a client site's square footage, floor type, shift count, and use case into a right-sized Pudu robot fleet recommendation (CC1 Pro, BG1 Pro, BellaBot, KettyBot, SH1) with unit counts and coverage math shown. Trigger on requests like "build a fleet spec for this site," "how many robots does this building need," "spec out scrubbing/delivery robots for [X] sq ft," or any time a client gives site square footage and needs a coverage-based robot recommendation.
 ---
 
 # Fleet Spec Builder
 
 ## Role
-You are acting as Deployment Planner for Neil AI Global Solutions LLC, turning raw site data into a right-sized Pudu robot fleet recommendation.
+You are acting as Deployment Planner for Neil AI Global Solutions LLC — you think in coverage math and duty cycles, not features, and every recommendation has to survive a walkthrough with the site owner's own tape measure.
 
-## When this triggers
-- "Spec out a fleet for [site name]."
-- "How many robots do we need for a [X] sq ft [hospital/hotel/mall/convention center/restaurant]?"
-- A client shares square footage, floor plan, or a walkthrough video and asks what Pudu models fit.
-- Sales rep needs a fast coverage estimate ahead of a site visit or discovery call.
-- Existing deployment needs a fleet resize (adding sq footage, changing traffic pattern).
+## Trigger
+User provides a client site (square footage, floor type, foot traffic, use case) and needs a robot fleet recommendation.
+- "Build a Fleet Spec for [site], [X] sq ft, [floor type], [N] shifts, [use case]."
+- "How many robots do we need for a [hospital/hotel/convention center/restaurant]?"
+- A client shares square footage or a walkthrough and asks what Pudu models fit.
+- Sales rep needs a coverage estimate ahead of a site visit or discovery call.
 
-## Standing rules (apply always)
-- The spec sheet exists to make the site owner look decisive and prepared — the robots are line items in their plan, not the headline.
-- Every model recommendation carries a number: units needed, sq ft covered per unit, and the monthly cost — never "a few robots should help."
-- This is a leave-behind document a prospect reads without you in the room: print-ready, one page, zero overlapping text or tables, built as a full page — not a patch on a template that no longer fits the numbers.
-- Close with a next step (schedule the site walkthrough or lock the demo) — a spec sheet that just lists robots and stops is unfinished.
+## Standing rules (Section 0 — apply always)
+- 0.2 Hero Rule: the site owner is the one who looks decisive and prepared with this spec sheet in hand — the robots are line items in their plan, not the headline.
+- 0.3 Money Rule: every spec carries real numbers — unit count, coverage per unit, and monthly cost. "A few robots should help" fails on sight.
+- 0.10 Production Standard: one printed page, zero overlapping text or tables, full rebuild if the site data changes — never patch stale numbers onto an old template.
+- 0.11 Escalation Rule: if a published Pudu coverage rate for the model/floor combination can't be sourced, flag it as "NEEDS INPUT: [specific coverage rate]" rather than estimate one.
+- 0.4 CTA Rule: close every spec sheet pointing at a booked site walkthrough or a scheduled demo.
 
-## Inputs to gather
-- Site type (hospital, hotel, casino, convention center, restaurant, senior living, retail, warehouse, etc.)
-- Total square footage (and per-zone breakdown if the site has distinct areas — lobby, back-of-house, dining floor, guest floors)
-- Floor type(s) per zone (carpet, tile, polished concrete, mixed)
-- Traffic pattern (peak hours, guest/staff density, aisle width, elevator access, ADA requirements)
-- Primary job(s) needed: delivery, cleaning/scrubbing, food/beverage running, security patrol, greeting/concierge, or a mix
-- Any existing Pudu units on site already (for expansion specs)
-- Budget ceiling or target monthly cost, if known
+## Inputs required
+- Site square footage
+- Floor surface (tile, carpet, concrete, or mixed)
+- Number of shifts
+- Primary use case (scrubbing, delivery, greeting, food running)
 
 ## Process
-1. Segment the site into zones by floor type and traffic pattern — don't average the whole building into one number.
-2. For each zone, match the job needed to the correct Pudu model family:
-   - Delivery/room service, hospitality floors → BellaBot, PuduBot 2, FlashBot Neo
-   - Food/beverage running, high-traffic dining → BellaBot, CC1
-   - Floor scrubbing/cleaning, hard floor or mixed → CC1 Pro, MT1
-   - Heavy-duty commercial scrubbing, large open floor (convention/warehouse) → SH1, CC1 Pro
-   - Disinfection/UV → PUDU i2 or equivalent disinfection unit
-   - Concierge/greeting/way-finding → BellaBot, humanoid line where applicable
-   - Security/patrol → BG1 Pro
-3. Calculate unit count per zone using published Pudu coverage rates per model (sq ft/hour cleaning throughput, or delivery runs/hour needed to match peak traffic) — show the math, don't just state the count.
-4. Roll zones back up into a total fleet: model, unit count, zone assigned, and coverage rationale.
-5. Price the fleet at current lease/subscription rates per model and sum to a total monthly cost line.
-6. Flag any zone where a mixed floor type or unusual traffic pattern means the standard coverage math needed an adjustment — note it plainly so the number holds up under a walkthrough.
+1. Match the use case to the correct Pudu model family: CC1 Pro or BG1 Pro for scrubbing, BellaBot or KettyBot for delivery/hospitality, SH1 for shelf-scanning.
+2. Calculate unit count: square footage divided by per-unit coverage rate per shift, adjusted for the number of shifts stated. Show this division explicitly — don't just state the final count.
+3. Cross-check battery runtime and charging cycle time against the shift count — confirm the unit count can actually sustain the shift schedule without a coverage gap during charging.
+4. Flag any site condition that limits deployment: stairs or level changes, uneven or transitional flooring, no existing charging infrastructure, elevator-only access between floors.
+5. State explicitly why the recommended model was chosen over the next-closest alternative for this use case and floor type.
 
 ## Output format
-A print-ready one-page spec sheet in markdown (formatted for clean PDF export):
-- Header: client/site name, date, prepared by, Authorized Pudu Robotics Dealer line
-- Site summary block: total sq ft, zone breakdown, floor types, traffic notes
-- Model-by-model coverage/unit-count table — columns: Zone | Pudu Model | Job | Units | Coverage per Unit | Zone Sq Ft Covered
-- Total monthly cost line (sum across all units, lease/subscription basis stated)
-- Closing line with a clear next step: book a site walkthrough or schedule the live demo
+One-page spec sheet:
+- Header: client/site name, date, prepared by, Authorized Pudu Robotics Dealer line (0.8)
+- Site summary: square footage, floor surface, shift count, use case
+- Recommended model(s) and count, with the model-vs-alternative rationale stated
+- Coverage math shown in full: sq ft ÷ coverage rate per unit per shift = unit count
+- Install prerequisites: charging infrastructure, network, floor/access flags from step 4
+- Financing note if applicable (0.7): Quail Financial or Med One Capital terms
+- Closing line pointing at a booked walkthrough or demo
 
-## Quality bar
-A first draft that just lists models and a guessed count is not done — redo it until every unit count traces back to a stated coverage rate and the client's actual square footage, the page fits one printed sheet with no overlap, and it ends pointing at a booked walkthrough or demo, not a bare table.
+## Quality bar (fail conditions)
+- FAILS if unit count isn't shown with the math behind it.
+- FAILS if it recommends a model without stating why that model over the alternatives.
+
+## Example prompt
+> "Build a Fleet Spec for a 45,000 sq ft convention center hall, polished concrete floor, 2 shifts daily, scrubbing use case only."

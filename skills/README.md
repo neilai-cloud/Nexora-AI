@@ -1,25 +1,38 @@
-# The Neil AI Operating System — Skill Library
+# The Neil AI Operating System — Skill Library (v2)
 
 Custom Claude skills built for **Neil AI Global Solutions LLC** — Pudu
 Robotics dealership, enterprise AI/GHL automation, AI Music, and the
 Carolinas market. Every skill below is self-contained (each `SKILL.md`
-carries its own copy of the applicable global rules), so any one of them
-can be triggered on its own without loading the rest of the library.
+carries its own rule-numbered copy of the applicable global rules), so
+any one of them can be triggered on its own without loading the rest of
+the library.
 
 Global rules that govern every skill live in
 [`_shared/global-rules.md`](_shared/global-rules.md) — that file is the
-canonical source; each `SKILL.md` inlines a condensed version.
+canonical source (Section 0, rules 0.1–0.11, plus the Section 9 final QC
+checklist); each `SKILL.md` inlines the subset that applies to it, citing
+rule numbers.
+
+Rebuilt in full for v2 per rule 0.10 (revise = full rebuild, not a
+patch): every skill now carries an explicit Trigger, Persona, Inputs
+required, Process, Output format, Quality bar written as fail
+conditions, and a ready-to-run example prompt.
 
 ## How to use a skill
 
 Trigger a skill by name, or describe the task it covers — e.g. "build the
 RFI response for the Convention Center" triggers **RFI/RFP Responder**.
-Each skill will ask for whatever inputs it needs before producing output.
+Each skill will ask for whatever inputs it needs before producing output,
+and will flag `NEEDS INPUT` (rule 0.11) rather than invent a number,
+spec, or legal position it can't source.
 
 Test a skill against a real, recent example already in the workflow
 before rolling it into daily use (e.g. test **RFI/RFP Responder** against
-a real proposal on file) — don't take the first draft as final; the
-output standard is a complete rebuild, not a patch.
+a real proposal on file, or **Compensation Architect** against the Nick
+Eaton/Nick Teasley model) — don't take the first draft as final; the
+output standard is a complete rebuild, not a patch. Before anything
+client-facing ships, run it against the Section 9 QC checklist in
+[`_shared/global-rules.md`](_shared/global-rules.md).
 
 ## Department index
 
